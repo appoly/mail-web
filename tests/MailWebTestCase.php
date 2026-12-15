@@ -3,17 +3,22 @@
 namespace Appoly\MailWeb\Tests;
 
 use Orchestra\Testbench\TestCase;
-use Illuminate\Database\Eloquent\Factory;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Foundation\Auth\User;
+use Appoly\MailWeb\MailWebServiceProvider;
+use Illuminate\Routing\Middleware\SubstituteBindings;
 
 class MailWebTestCase extends TestCase
 {
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
-        // $this->setUpDatabase();
-
-        // $this->app->make(Factory::class)->load(__DIR__ . '/factories');
+        $this->actingAs(new User);
+        Gate::define('view-mailweb', fn (User $user) => true);
+        $this->app['router']->middleware(SubstituteBindings::class)->group(function () {
+            $this->app['router']->mailweb();
+        });
     }
 
     protected function getEnvironmentSetUp($app)
@@ -32,17 +37,5 @@ class MailWebTestCase extends TestCase
         return [
             MailWebServiceProvider::class,
         ];
-    }
-
-    protected function setUpDatabase()
-    {
-        Schema::create('users', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('name');
-            $table->string('email');
-            $table->string('password');
-            $table->string('remember_token');
-            $table->timestamps();
-        });
     }
 }

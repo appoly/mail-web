@@ -19,6 +19,7 @@ class MailwebEmail extends Model
 
     protected $casts = [
         'from' => 'json',
+        'reply_to' => 'json',
         'to' => 'json',
         'cc' => 'json',
         'bcc' => 'json',

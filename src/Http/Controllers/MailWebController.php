@@ -54,7 +54,7 @@ class MailWebController
             ->when($search, fn ($q) => $q->search($search))
             ->orderBy('created_at', 'desc')
             ->select([
-                'id', 'from', 'to', 'cc', 'bcc', 'subject', 'body_text',
+                'id', 'from', 'reply_to', 'to', 'cc', 'bcc', 'subject', 'body_text',
                 'read', 'share_enabled', 'created_at', 'updated_at',
             ])
             ->withCount('attachments')
@@ -63,6 +63,7 @@ class MailWebController
                 return [
                     'id' => $email->id,
                     'from' => $email->from,
+                    'reply_to' => $email->reply_to,
                     'to' => $email->to,
                     'cc' => $email->cc,
                     'bcc' => $email->bcc,

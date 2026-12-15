@@ -13,7 +13,8 @@ export default defineConfig({
       input: 'resources/js/app.js',
       output: {
         entryFileNames: 'mailweb.[hash].js',
-        chunkFileNames: 'mailweb-chunk.[hash].js',
+        // MailWeb embeds the entry script directly in the dashboard.
+        inlineDynamicImports: true,
         assetFileNames: (assetInfo) => {
           if (/\.css$/.test(assetInfo.name)) {
             return 'mailweb.[hash].css';

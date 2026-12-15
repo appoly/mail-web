@@ -27,6 +27,7 @@ class MailWebListener
         DB::transaction(function () use ($event) {
             $mailwebEmail = MailwebEmail::create([
                 'from' => $this->getAddresses($event->message->getFrom()),
+                'reply_to' => $this->getAddresses($event->message->getReplyTo()),
                 'to' => $this->getAddresses($event->message->getTo()),
                 'cc' => $this->getAddresses($event->message->getCc()),
                 'bcc' => $this->getAddresses($event->message->getBcc()),
