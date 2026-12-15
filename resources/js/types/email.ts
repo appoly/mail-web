@@ -17,6 +17,7 @@ export interface EmailPreview {
     id: string;
     subject: string;
     from: EmailAddress[];
+    reply_to?: EmailAddress[] | null;
     to: EmailAddress[];
     cc?: EmailAddress[];
     bcc?: EmailAddress[];
@@ -35,6 +36,7 @@ export interface Email {
     id: string;
     subject: string;
     from: EmailAddress[];
+    reply_to?: EmailAddress[] | null;
     to: EmailAddress[];
     cc?: EmailAddress[];
     bcc?: EmailAddress[];

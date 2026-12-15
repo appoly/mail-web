@@ -42,7 +42,7 @@
         .email-meta-label {
             font-weight: 500;
             display: inline-block;
-            width: 3.5rem;
+            width: 4.5rem;
         }
         .email-content {
             padding: 0;
@@ -87,6 +87,14 @@
                             {{ $from['name'] ?? '' }} &lt;{{ $from['address'] }}&gt;{{ !$loop->last ? ', ' : '' }}
                         @endforeach
                     </div>
+                    @if(!empty($email->reply_to))
+                    <div>
+                        <span class="email-meta-label">Reply-To:</span>
+                        @foreach($email->reply_to as $replyTo)
+                            {{ $replyTo['name'] ?? '' }} &lt;{{ $replyTo['address'] }}&gt;{{ !$loop->last ? ', ' : '' }}
+                        @endforeach
+                    </div>
+                    @endif
                     <div>
                         <span class="email-meta-label">To:</span>
                         @foreach($email->to as $to)
