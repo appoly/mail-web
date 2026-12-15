@@ -42,7 +42,7 @@
         .email-meta-label {
             font-weight: 500;
             display: inline-block;
-            width: 3.5rem;
+            width: 4.5rem;
         }
         .email-content {
             padding: 0;

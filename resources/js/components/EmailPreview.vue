@@ -146,7 +146,7 @@ watch(() => props.email, updateIframe, { immediate: true });
                         </div>
                         <div v-if="email.reply_to?.length" class="flex items-baseline gap-1.5">
                             <span class="text-muted-foreground shrink-0 text-xs">Reply-To:</span>
-                            <span class="min-w-0 break-all">{{ formatEmailAddresses(email.reply_to) }}</span>
+                            <span class="min-w-0 [overflow-wrap:anywhere]">{{ formatEmailAddresses(email.reply_to) }}</span>
                         </div>
                         <div class="flex items-baseline gap-1.5">
                             <span class="text-muted-foreground shrink-0 text-xs">To:</span>
